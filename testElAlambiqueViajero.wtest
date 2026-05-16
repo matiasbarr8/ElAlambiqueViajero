@@ -1,0 +1,24 @@
+import elAlambiqueViajero.*
+import vehiculos.*
+import ciudades.*
+
+describe "Casos de uso: " {
+  test "Cuántos lugares visitó Luke" {
+    luke.viajarA(paris)
+    luke.viajarA(gualeguaychu)
+    luke.viajarA(buenosAires)
+    luke.viajarA(paris)
+    luke.viajarA(lasVegas)
+    luke.viajarA(buenosAires)
+    assert.equals(6, luke.ciudadesVisitadas())
+  }
+  test "El recuerdo que se trajo del último lugar que visitó"{
+    luke.viajarA(paris)
+    luke.viajarA(gualeguaychu)
+    luke.viajarA(buenosAires)
+    luke.viajarA(paris)
+    luke.viajarA(lasVegas)
+    luke.viajarA(buenosAires)
+    assert.equals("Mate con yerba", luke.ultimoRecuerdo())
+  }
+}
